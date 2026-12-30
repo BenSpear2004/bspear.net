@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { EclipseIcon, MoonIcon, SunIcon } from './Icons'
-import { drawSky, drawStars, smooth } from './sky'
+import { drawSky, smooth } from './sky'
 
 const themes = [
   { id: 'light', label: 'Light', Icon: SunIcon },
@@ -17,11 +17,12 @@ const token = (name: string) => getComputedStyle(document.documentElement).getPr
 
 type Move = { from: number; to: number; start: number; length: number; applied: boolean }
 
-/** A small sky: picking a theme sends the sun and moon across the pill, meeting in an eclipse on the way. */
+/** Picking a theme slides the knob along its groove while the sun and moon on it meet in an eclipse on the way. */
 export function ThemeSwitch() {
   const [at, setAt] = useState(current)
   const [moving, setMoving] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const knob = useRef<HTMLSpanElement>(null)
   const p = useRef(at) // where the sky is now: 0 sun, 1 eclipse, 2 moon
   const move = useRef<Move | null>(null)
   const wake = useRef(() => {})
@@ -58,8 +59,8 @@ export function ThemeSwitch() {
       ctx.clearRect(0, 0, w, h)
       const seg = (w - 8) / 3
       const t = calm.matches ? 1 : now / 1000
-      drawStars(ctx, w, h, smooth(0.6, 1.8, p.current) * 0.9, t)
-      drawSky(ctx, 4 + seg * (p.current + 0.5), h / 2, Math.min(h * 0.29, seg * 0.31) * (1 + swell * 0.22), p.current, t, rim)
+      if (knob.current) knob.current.style.transform = `translateX(${seg * p.current}px)`
+      drawSky(ctx, 4 + seg * (p.current + 0.5), h / 2, Math.min(h * 0.24, seg * 0.28) * (1 + swell * 0.22), p.current, t, rim)
     }
 
     const frame = (now: number) => {
@@ -139,8 +140,11 @@ export function ThemeSwitch() {
   }
 
   return (
-    <div className="theme" role="group" aria-label="Color theme" data-at={themes[at].id} data-moving={moving || undefined}>
-      <canvas ref={canvas} aria-hidden="true" />
+    <div className="theme" role="group" aria-label="Color theme" data-moving={moving || undefined}>
+      <span className="theme-live" aria-hidden="true">
+        <span className="theme-knob" ref={knob} />
+        <canvas ref={canvas} />
+      </span>
       {themes.map(({ id, label, Icon }, i) => (
         <button key={id} aria-label={label} title={label} aria-pressed={i === at} onClick={() => pick(i)}>
           <Icon size={16} />

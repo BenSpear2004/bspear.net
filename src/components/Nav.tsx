@@ -79,9 +79,9 @@ export function Nav() {
             id="mobile-menu"
             aria-label="Mobile"
             className="mobile-menu"
-            initial={{ clipPath: 'inset(0 0 100% 0 round 20px)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0 round 20px)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0 round 20px)' }}
+            initial={{ clipPath: 'inset(0px -40px 100% -40px round 20px)' }}
+            animate={{ clipPath: 'inset(0px -40px -40px -40px round 20px)' }}
+            exit={{ clipPath: 'inset(0px -40px 100% -40px round 20px)' }}
             transition={{ duration: 0.4, ease: [0.7, 0, 0.2, 1] }}
           >
             {items.map((i, k) => (

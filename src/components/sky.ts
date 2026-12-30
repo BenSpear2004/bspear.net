@@ -23,17 +23,6 @@ const CRATERS = [
   [0.12, 0.58, 0.17],
 ] as const
 
-export function drawStars(ctx: CanvasRenderingContext2D, w: number, h: number, alpha: number, t: number) {
-  if (alpha <= 0.01) return
-  ctx.fillStyle = '#fff'
-  for (let i = 0; i < 16; i++) {
-    ctx.globalAlpha = alpha * (0.35 + 0.65 * Math.abs(Math.sin(t * (0.6 + hash(i) * 1.6) + i)))
-    const s = 0.7 + hash(i + 50) * 1.2
-    ctx.fillRect(hash(i + 7) * w, hash(i + 31) * h, s, s)
-  }
-  ctx.globalAlpha = 1
-}
-
 export function drawSky(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, p: number, t: number, rim: string) {
   // The moon slides in from the upper right; once it has passed, the sun drops away to the lower left.
   const inn = 1 - clamp(p)
