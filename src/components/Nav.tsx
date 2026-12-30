@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { links } from '../data/site'
 import { ThemeSwitch } from './ThemeSwitch'
@@ -18,6 +18,8 @@ const MotionLink = motion.create(Link)
 export function Nav() {
   const active = useLocation().pathname.split('/')[1]
   const [open, setOpen] = useState(false)
+  const [over, setOver] = useState<string | null>(null)
+  const knob = over ?? active // the raised knob visits whatever the mouse is on, then goes home
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 })
 
@@ -36,13 +38,19 @@ export function Nav() {
         animate={{ y: 0 }}
         transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.5 }}
       >
-        <Link to="/" className="brand">
-          Ben Spear
+        <Link to="/" className="brand" aria-label="Ben Spear, home">
+          {[...'Ben Spear'].map((c, i) => (
+            <span key={i} style={{ '--i': i } as CSSProperties} aria-hidden="true">
+              {c}
+            </span>
+          ))}
         </Link>
-        <nav aria-label="Main" className="nav-links">
+        <nav aria-label="Main" className="nav-links" onPointerLeave={() => setOver(null)}>
           {items.map((i) => (
-            <Link key={i.id} to={`/${i.id}`} aria-current={active === i.id ? 'page' : undefined}>
-              {active === i.id && (
+            <Link key={i.id} to={`/${i.id}`} aria-current={active === i.id ? 'page' : undefined}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setOver(i.id)}
+            >
+              {knob === i.id && (
                 <motion.span
                   layoutId="nav-pill"
                   className="nav-pill"
