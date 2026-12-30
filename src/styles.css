@@ -89,10 +89,10 @@ body {
 }
 /* Flat black with one soft light resting on it, the way polished obsidian catches a room. */
 [data-theme='dark'] body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  content: ''; position: fixed; inset: -160px 0; z-index: -1; pointer-events: none; /* past a phone's status and address bars, so the light has no edge there */
   background:
-    radial-gradient(75% 62% at 50% -14%, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07) 42%, transparent 100%),
-    radial-gradient(90% 34% at 50% 116%, rgb(255 255 255 / 0.07), transparent 100%);
+    radial-gradient(75% 62vh at 50% calc(160px - 14vh), rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07) 42%, transparent 100%),
+    radial-gradient(90% 34vh at 50% calc(100% - 160px + 16vh), rgb(255 255 255 / 0.07), transparent 100%);
 }
 h1, h2, h3, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -105,8 +105,8 @@ svg { flex: none; }
 
 .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gut); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; border-radius: var(--r-in); background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.skip:focus { top: 16px; }
+.skip { position: fixed; left: 16px; top: -80px; opacity: 0; z-index: 100; padding: 12px 18px; border-radius: var(--r-in); background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.skip:focus { top: 16px; opacity: 1; }
 section[id] { scroll-margin-top: 60px; }
 #top { scroll-margin-top: 0; }
 
@@ -316,21 +316,37 @@ details > div { padding: 2px 20px 20px; color: var(--soft); }
 .demo { overflow: hidden; box-shadow: var(--shadow); }
 
 /* Calendar demo */
-.cal { padding: clamp(14px, 2.2vw, 28px); border: 10px solid var(--line); }
+.cal { container: cal / inline-size; padding: clamp(14px, 2.2vw, 28px); border: 10px solid var(--line); }
 .cal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .cal-head b { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; }
 .cal-head span { color: var(--soft); font-size: 0.92rem; }
 .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
 .cal-dow { margin-bottom: 6px; font-size: 0.8rem; color: var(--soft); padding-left: 6px; }
 .cal-dow i { font-style: normal; }
-.day { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 3px; height: clamp(54px, 6.3vw, 88px); padding: 5px; border-radius: var(--r-xs); background: var(--surface-2); text-align: left; transition: background 0.2s, scale 0.2s; }
+.day { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 3px; height: clamp(78px, 6.3vw, 88px); padding: 5px; border-radius: var(--r-xs); background: var(--surface-2); text-align: left; transition: background 0.2s, scale 0.2s; }
 .day:hover { background: var(--line); }
 .day:active { scale: 0.94; }
 .n { font-size: 0.8rem; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cal-day { display: none; }
 .ev { display: block; padding: 2px 6px; border-radius: var(--r-xs); font-size: 0.74rem; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; }
 .ev.main { background: var(--accent); color: var(--on-accent); }
 .ev.alt { background: var(--text); color: var(--surface); }
 .ev.quiet { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--tone); }
+@container cal (max-width: 600px) {
+  .cal-dow, .cal-grid { gap: 3px; }
+  .cal-dow i { display: none; }
+  /* Too narrow for words: dots in the grid, and the chosen day written out below it. */
+  .cal-dow { padding: 0; text-align: center; }
+  .day { flex-flow: row wrap; align-content: center; justify-content: center; gap: 5px 4px; height: 50px; padding: 4px; font-size: 1rem; }
+  .day .n { flex-basis: 100%; text-align: center; line-height: 1.2; }
+  .day::after { content: ''; width: 0; height: 7px; }
+  .cal .ev { flex: none; width: 7px; height: 7px; padding: 0; border-radius: 50%; font-size: 0; }
+  .cal .ev.quiet { background: var(--tone); box-shadow: none; }
+  .day.is-picked { box-shadow: inset 0 0 0 2px var(--accent-ink); }
+  .cal-day { display: block; min-height: 78px; margin-top: 12px; padding: 12px 6px 4px; border-top: 1px solid var(--line); }
+  .cal-day ul { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+  .cal-day li { display: flex; align-items: center; gap: 7px; }
+}
 
 .sql { display: grid; padding: 18px 20px; border-radius: var(--r-in); background: var(--surface-2); color: var(--text); font: 500 0.88rem/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; overflow-x: auto; }
 .sql code { grid-area: 1 / 1; font: inherit; white-space: pre; }
@@ -703,10 +719,6 @@ details > div { padding: 2px 20px 20px; color: var(--soft); }
   .verdict { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 112px; }
   .habits ul { grid-template-columns: minmax(0, 1fr); }
   .cal { padding: 10px; border-width: 6px; }
-  .cal-dow, .cal-grid { gap: 3px; }
-  .cal-dow i { display: none; }
-  .day { height: 50px; padding: 4px; border-radius: var(--r-xs); }
-  .ev { height: 8px; padding: 0; color: transparent; border-radius: var(--r-xs); }
   .sql { font-size: 0.76rem; padding: 14px; }
   .contact .btn { max-width: 100%; padding-inline: 20px; }
 }

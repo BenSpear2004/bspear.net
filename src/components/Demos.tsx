@@ -20,14 +20,18 @@ const seed: Ev[] = [
   { d: 29, t: 'Haircut', c: 'quiet' },
 ]
 const extras = ['Pickup', 'Laundry', 'Game', 'Dinner', 'Library']
+const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const tones = ['main', 'alt', 'quiet'] as const
 
 export function CalendarDemo() {
   const ref = useRef<HTMLDivElement>(null)
   const seen = useInView(ref, { once: true, amount: 0.35 })
   const [added, setAdded] = useState<Ev[]>([])
-  const add = (d: number) =>
+  const [day, setDay] = useState(12) // the day spelled out under the grid on phones
+  const add = (d: number) => {
+    setDay(d)
     setAdded((a) => [...a, { d, t: extras[a.length % extras.length], c: tones[a.length % 3] }])
+  }
   const all = [...seed, ...added]
 
   return (
@@ -52,7 +56,7 @@ export function CalendarDemo() {
           return (
             <button
               key={d}
-              className="day"
+              className={d === day ? 'day is-picked' : 'day'}
               onClick={() => add(d)}
               aria-label={`December ${d}${evs.length ? `: ${evs.map((e) => e.t).join(', ')}` : ''}. Add a sample event`}
             >
@@ -72,6 +76,21 @@ export function CalendarDemo() {
             </button>
           )
         })}
+      </div>
+      <div className="cal-day" aria-hidden="true">
+        <b>
+          {weekdays[(day + 1) % 7]}, December {day}
+        </b>
+        <ul>
+          {all
+            .filter((e) => e.d === day)
+            .slice(-3)
+            .map((e) => (
+              <li key={all.indexOf(e)}>
+                <i className={`ev ${e.c}`} /> {e.t}
+              </li>
+            ))}
+        </ul>
       </div>
     </div>
   )
