@@ -41,7 +41,21 @@ export function ThemeSwitch() {
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', token('--bg'))
       }
       if (calm.matches || !document.startViewTransition) paint()
-      else document.startViewTransition(paint).ready.catch(() => {})
+      else {
+        // The new theme opens out of the knob as a growing circle.
+        const box = knob.current!.getBoundingClientRect()
+        const x = box.left + box.width / 2
+        const y = box.top + box.height / 2
+        const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 160
+        document.startViewTransition(paint).ready.then(
+          () =>
+            document.documentElement.animate(
+              { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+              { duration: 950, easing: 'cubic-bezier(0.6, 0, 0.25, 1)', fill: 'both', pseudoElement: '::view-transition-new(root)' },
+            ),
+          () => {},
+        )
+      }
     }
 
     const draw = (now: number, swell: number) => {

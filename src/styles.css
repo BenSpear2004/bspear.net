@@ -120,9 +120,10 @@ section[id] { scroll-margin-top: 60px; }
   text-wrap: balance;
 }
 
-/* The page fades softly between themes; the switch stays live so its animation never freezes. */
+/* The new theme grows out of the switch over the old one; the switch stays live so its animation never freezes. */
 ::view-transition { pointer-events: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(root) { animation-duration: 0.95s; }
 ::view-transition-group(theme), ::view-transition-new(theme) { animation: none; }
 ::view-transition-old(theme) { display: none; }
 
