@@ -179,7 +179,7 @@ export function About() {
               </li>
               <li>
                 <b>Computer Science</b>
-                <span>UTSA, B.S. expected Dec 2026</span>
+                <span>B.S. from UTSA, Dec 2026</span>
               </li>
               <li>
                 <b>San Antonio, Texas</b>

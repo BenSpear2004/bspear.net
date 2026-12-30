@@ -88,7 +88,7 @@ export const experience: Job[] = [
 
 export const education = {
   school: 'The University of Texas at San Antonio',
-  program: 'B.S. in Computer Science, expected Dec 2026',
+  program: 'B.S. in Computer Science, Dec 2026',
   note: 'Transferred from Kansas Wesleyan University, where I played collegiate volleyball.',
   coursework: [
     'Data structures & algorithms',
