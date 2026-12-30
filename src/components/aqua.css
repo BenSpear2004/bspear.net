@@ -1,0 +1,111 @@
+/* AQUA's own look, taken from its public front end. Deliberately not themed:
+   the demo should look like the real app whichever site theme is on. */
+.demo.aq {
+  --aq-bg: #0b0c0e; --aq-card: #17181c; --aq-raised: #232429; --aq-line: #3d4049; --aq-edge: #737682;
+  --aq-text: #f2f1ed; --aq-muted: #adb0ba; --aq-pearl: #cdc8ec;
+  container-type: inline-size; background: var(--aq-bg); color: var(--aq-text); border: 1px solid var(--aq-line);
+  font: 400 14px/1.6 'Manrope Variable', ui-sans-serif, system-ui, sans-serif; text-align: left;
+}
+.aq :focus-visible { outline-color: var(--aq-pearl); }
+.aq h3, .aq h4, .aq p { margin: 0; }
+.aq h4 { font-size: 13px; font-weight: 600; }
+.aq-shell {
+  position: relative; display: flex; gap: 12px; height: 700px; padding: 12px;
+  background:
+    radial-gradient(1px 1px at 34% 12%, #ffffff80 50%, #0000 51%), radial-gradient(1px 1px at 52% 31%, #ffffff59 50%, #0000 51%),
+    radial-gradient(1px 1px at 71% 9%, #ffffff66 50%, #0000 51%), radial-gradient(1px 1px at 88% 26%, #ffffff80 50%, #0000 51%),
+    radial-gradient(1px 1px at 95% 58%, #ffffff59 50%, #0000 51%), radial-gradient(1px 1px at 41% 63%, #ffffff40 50%, #0000 51%),
+    radial-gradient(1px 1px at 63% 88%, #ffffff66 50%, #0000 51%), radial-gradient(1px 1px at 84% 79%, #ffffff40 50%, #0000 51%),
+    radial-gradient(60% 60% at 60% 50%, #22252d5c, #0000);
+}
+.aq-side { display: none; flex: 0 0 210px; flex-direction: column; gap: 6px; padding: 8px 10px 12px; background: var(--aq-card); overflow-y: auto; }
+.aq-side h4 { margin-top: 14px; padding: 0 8px; }
+.aq-side p { padding: 0 8px; color: var(--aq-muted); font-size: 13px; }
+.aq-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; color: var(--aq-muted); }
+.aq-icon:hover { color: var(--aq-text); }
+.aq-collapse { align-self: flex-end; }
+.aq-new { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 12px; border-radius: 10px; background: var(--aq-raised); }
+.aq-chat-link { min-height: 44px; padding: 8px; border-radius: 10px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.aq-chat-link[aria-current], .aq-chat-link:hover { background: var(--aq-raised); }
+.aq-account { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; font-size: 13px; }
+.aq-account i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--aq-raised); font-style: normal; font-size: 12px; }
+.aq-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.aq-header { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-inline: 8px; }
+.aq-header strong { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aq-badge { padding: 5px 9px; border-radius: 8px; background: #2b2d33; color: var(--aq-pearl); font-size: 12px; font-weight: 500; }
+.aq-work { flex: 1; display: flex; gap: 12px; min-height: 0; }
+.aq-chat { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; padding: 4px 8px 0; }
+.aq-home { justify-content: center; gap: 22px; }
+.aq-welcome { text-align: center; }
+.aq-mark { width: 36px; height: 40px; margin-bottom: 12px; }
+.aq-welcome h3 { font-size: clamp(24px, 4.4cqw, 36px); font-weight: 600; line-height: 1.28; letter-spacing: -0.025em; }
+.aq-welcome p { margin-top: 10px; color: var(--aq-muted); font-size: 15px; }
+.aq-composer-wrap { position: relative; width: min(100%, 720px); margin-inline: auto; }
+.aq-status { margin: 0 4px 6px !important; color: var(--aq-muted); font-size: 12px; font-weight: 700; }
+.aq-composer { padding: 14px 16px; border: 1px solid var(--aq-edge); border-radius: 20px; background: var(--aq-raised); }
+.aq-composer:focus-within { border-color: var(--aq-pearl); }
+.aq-composer textarea { display: block; width: 100%; padding: 0; border: 0; outline: 0; resize: none; background: none; color: var(--aq-text); font: inherit; font-size: 16px; line-height: 26px; }
+.aq-composer textarea::placeholder { color: var(--aq-muted); opacity: 1; }
+.aq-tools { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.aq-model { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.aq-send { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: 50%; background: var(--aq-pearl); color: #121317; }
+.aq-send:disabled { background: #8a87a0; cursor: default; }
+.aq-stop { width: 13px; height: 13px; border-radius: 3px; background: currentColor; }
+.aq-hint { margin-top: 6px !important; text-align: center; color: var(--aq-muted); font-size: 11px; }
+.aq-prompts { position: absolute; z-index: 3; inset: auto 0 calc(100% - 8px); display: grid; gap: 2px; padding: 12px; border: 1px solid var(--aq-line); border-radius: 16px; background: var(--aq-card); box-shadow: 0 20px 50px #000a; }
+.aq-prompts b { padding: 2px 10px 6px; font-weight: 600; }
+.aq-prompts button { min-height: 44px; padding: 8px 10px; border-radius: 10px; text-align: left; }
+.aq-prompts button:hover { background: var(--aq-raised); }
+.aq-scroll { flex: 1; min-height: 0; padding-right: 8px; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: var(--aq-line) transparent; }
+.aq-user { width: fit-content; max-width: min(80%, 60ch); margin: 8px 0 12px auto !important; padding: 10px 15px; border: 1px solid var(--aq-line); border-radius: 17px 17px 5px; background: var(--aq-raised); }
+.aq-who { display: block; margin-bottom: 8px; color: var(--aq-pearl); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; }
+.aq-answer { padding: 4px 2px 12px; font-size: 15px; line-height: 1.7; }
+.aq-thinking { color: var(--aq-muted); animation: aq-pulse 1.4s ease-in-out infinite; }
+@keyframes aq-pulse { 50% { opacity: 0.55; } }
+.aq .aq-sql { margin: 12px 0 0; border: 1px solid var(--aq-edge); border-radius: 10px; background: #101114; color: var(--aq-text); box-shadow: none; }
+.aq-sql summary { display: list-item; list-style: disclosure-closed inside; min-height: 44px; padding: 11px 12px; color: var(--aq-muted); font-size: 12px; font-weight: 400; }
+.aq-sql[open] summary { list-style-type: disclosure-open; }
+.aq-sql summary::after { content: none; }
+.aq-sql pre { padding: 2px 12px 12px; font: 12px/1.6 ui-monospace, 'SF Mono', Consolas, monospace; white-space: pre-wrap; }
+.aq-table { margin-top: 12px; border: 1px solid var(--aq-line); border-radius: 12px; background: #101114; overflow: hidden; }
+.aq-table-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 2px 14px; }
+.aq-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.aq-table th button { min-height: 40px; padding: 0 14px; font-weight: 600; }
+.aq-table th { text-align: left; }
+.aq-table td { padding: 9px 14px; border-top: 1px solid #ffffff12; }
+.aq-table :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.aq-text { min-height: 44px; padding: 7px 10px; border-radius: 8px; color: var(--aq-muted); font-size: 12px; }
+.aq-text:hover { color: var(--aq-text); }
+.aq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 6px; }
+.aq-actions span { margin-left: auto; color: var(--aq-muted); font-size: 12px; }
+.aq-visual { flex: 1.1; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 12px; border: 1px solid var(--aq-line); border-radius: 16px; background: var(--aq-card); overflow-y: auto; }
+.aq-visual header { display: flex; align-items: center; gap: 8px; }
+.aq-visual header h4 { flex: 1; font-size: 15px; }
+.aq-visual header button, .aq-tabs button { min-height: 44px; padding: 0 12px; border: 1px solid var(--aq-edge); border-radius: 10px; font-size: 13px; }
+.aq-tabs { display: flex; gap: 8px; }
+.aq-tabs [aria-pressed='true'] { background: var(--aq-pearl); border-color: var(--aq-pearl); color: #121317; }
+.aq-visual > p { color: var(--aq-muted); }
+.aq-chart { padding: 10px 4px 0 40px; }
+.aq-plot { position: relative; height: 240px; }
+.aq-plot > i { position: absolute; inset-inline: 0; height: 1px; background: #ffffff1f; }
+.aq-plot > i span { position: absolute; right: calc(100% + 8px); translate: 0 -50%; font-style: normal; font-size: 12px; color: var(--aq-muted); }
+.aq-bars, .aq-x { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12%; padding-inline: 6%; }
+.aq-bars { position: absolute; inset: 0; align-items: end; }
+.aq-bars div { background: var(--aq-pearl); transform-origin: 50% 100%; animation: aq-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes aq-grow { from { transform: scaleY(0); } }
+.aq-x { margin-top: 8px; gap: 0; padding: 0; text-align: center; font-size: 12px; color: var(--aq-muted); }
+.aq-chart p { margin-top: 8px; text-align: center; font-weight: 600; font-size: 13px; }
+
+/* Narrow: one panel at a time, like the app on a phone. Wide: sidebar and split view. */
+.show-side .aq-side { display: flex; position: absolute; z-index: 4; inset: 12px auto 12px 12px; width: 240px; box-shadow: 0 0 0 100vmax #0009; }
+.has-visual .aq-chat { display: none; }
+.aq-expand { display: none; }
+@container (min-width: 760px) {
+  .aq-shell:not(.no-side) .aq-side { display: flex; position: static; width: auto; box-shadow: none; }
+  .aq-shell:not(.no-side) .aq-menu { display: none; }
+}
+@container (min-width: 960px) {
+  .has-visual:not(.wide) .aq-chat { display: flex; }
+  .aq-expand { display: block; }
+}
+@container (max-width: 420px) { .aq-actions span { width: 100%; margin-left: 10px; } .aq-shell { padding: 6px; } }

@@ -1,0 +1,28 @@
+services:
+  portfolio:
+    image: nginx:1.27-alpine
+    container_name: bspear-portfolio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORTFOLIO_PORT:-8088}:80" # only reachable from the server itself
+    volumes:
+      - ./releases:/srv/releases:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+
+  # Starts once COMPOSE_PROFILES=tunnel and TUNNEL_TOKEN are in the server's .env file.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: bspear-tunnel
+    profiles: [tunnel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      - portfolio
